@@ -7,20 +7,20 @@ Acá se pueden visualizar los cuerpos de las peticiones y respuestas que tiene d
 ### GET  
 **http://localhost:3001/api/stock**
 
-`{`
-     `"items": [`
-         `{`
-             `"id": number,`
-             `"product": string,`
-             `"quantity": number,`
-             `"minimunQuantity": number,`
-             `"state": string`
-         `}`
-     `],`
-     `"itemCount": number,`
-     `"total": number,`
-     `"pageCount": number`
- `}`
+{
+     "items": [
+         {
+             "id": number,
+             "product": string,
+             "quantity": number,
+             "minimunQuantity": number,
+             "state": string
+         }
+     ],
+     "itemCount": number,
+     "total": number,
+     "pageCount": number
+ }
 
 _example_
 
