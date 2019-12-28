@@ -255,47 +255,47 @@ Para ver que tipo de datos hay que enviar, revisar los schemas dentro de api/src
 
 ### POST  
 **http://localhost:3001/api/sector/**
-'''
+```
 {
   "name": "Edificio Principal",
   "code": "E01",
 }
-'''
+```
 
 **http://localhost:3001/api/service/**
-'''
+```
 {
   "name": "Energia Electrica",
   "code": "EE",
 }
-'''
+```
 
 **http://localhost:3001/api/area/**
-'''
+```
 {
   "name": "Aula 13",
   "code": "A13",
   "sector": "Edificio Principal",
   "services": [ "Energia Electrica", "Agua Potable" ],
 }
-'''
+```
 
 **http://localhost:3001/api/element/**
-'''
+```
 {
   "name": "Foco 65W",
   "code": "FCO65",
   "service": "Energia Electrica",
   "description": "Foco de marca atomlux",
 }
+```
 
 **http://localhost:3001/api/asset/**
-'''
+```
 {
   "sector": "Edificio Principal",
   "area": "Aula 13",
   "service": "Energia Electrica",
   "element": "Foco 65W",
 }
-
-'''
+```
