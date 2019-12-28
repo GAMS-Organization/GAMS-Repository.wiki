@@ -240,3 +240,62 @@ http://localhost:3001/api/entry/
   "details": "StoreEntryAction: Entry has been created"
 }
 ```
+
+Para la creación de sectores, áreas, servicios, elementos y activos hay que tener en cuenta:
+
+Los sectores son independientes de los demas, al igual que los servicios...
+
+Para crear un sector se necesita enviar solamente el nombre y el codigo.
+Para crear un servicio se necesita enviar solamente el nombre y el codigo.
+Para crear un área se necesita enviar nombre, codigo, sector (el nombre del sector) y un array con todos los nombres de los servicios que tiene.
+Para crear un elemento se necesita enviar solamente el nombre, codigo, servicio (el nombre del servicio) y una descripcion.
+Para crear un activo se necesita enviar el sector, area, servicio y elemento (solamente sus nombres)
+
+Para ver que tipo de datos hay que enviar, revisar los schemas dentro de api/src/Http/Validations/Schemas/
+
+### POST  
+**http://localhost:3001/api/sector/**
+'''
+{
+  "name": "Edificio Principal",
+  "code": "E01",
+}
+'''
+
+**http://localhost:3001/api/service/**
+'''
+{
+  "name": "Energia Electrica",
+  "code": "EE",
+}
+'''
+
+**http://localhost:3001/api/area/**
+'''
+{
+  "name": "Aula 13",
+  "code": "A13",
+  "sector": "Edificio Principal",
+  "services": [ "Energia Electrica", "Agua Potable" ],
+}
+'''
+
+**http://localhost:3001/api/element/**
+'''
+{
+  "name": "Foco 65W",
+  "code": "FCO65",
+  "service": "Energia Electrica",
+  "description": "Foco de marca atomlux",
+}
+
+**http://localhost:3001/api/asset/**
+'''
+{
+  "sector": "Edificio Principal",
+  "area": "Aula 13",
+  "service": "Energia Electrica",
+  "element": "Foco 65W",
+}
+
+'''
