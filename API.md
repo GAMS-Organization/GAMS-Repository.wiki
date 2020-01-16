@@ -188,7 +188,7 @@ _example_
 ```
 
 ### POST  
-**http://localhost:3001/api/stock/**
+**http://localhost:3001/api/entry/**
 
 
 **Request**
