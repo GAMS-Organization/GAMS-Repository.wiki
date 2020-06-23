@@ -251,7 +251,7 @@ Para crear un área se necesita enviar nombre, codigo, sector (el nombre del sec
 Para crear un elemento se necesita enviar solamente el nombre, codigo, servicio (el nombre del servicio) y una descripcion.
 Para crear un activo se necesita enviar el sector, area, servicio y elemento (solamente sus nombres)
 
-Para ver que tipo de datos hay que enviar, revisar los schemas dentro de api/src/Http/Validations/Schemas/
+Para ver que tipo de datos hay que enviar, revisar los schemmas dentro de api/src/Http/Validations/Schemas/
 
 ### POST  
 **http://localhost:3001/api/sector/**
@@ -297,5 +297,131 @@ Para ver que tipo de datos hay que enviar, revisar los schemas dentro de api/src
   "area": "Aula 13",
   "service": "Energia Electrica",
   "element": "Foco 65W",
+}
+```
+
+
+# **WorkOrders**
+
+Las órdenes de trabajo poseen 7 endpoints.
+ * Listar órdenes de trabajo
+ * Crear órdenes de trabajo
+ * Actualizar órdenes de trabajo
+ * Cancelar órdenes de trabajo
+ * Tomar órdenes de trabajo
+ * Asignar órdenes de trabajo
+ * Completar órdenes de trabajo
+
+Tener en cuenta que el atributo _authorId_ se toma automáticamente desde el token, por ende no es necesario agregarlo en la petición.
+
+## Listar órdenes de trabajo
+### GET  
+**http://localhost:3001/api/workorder**
+
+**Response**
+```
+{
+  "items": [
+    {
+      "id": number,
+      "orderDate": string,
+      "priority": string,
+      "comment": string,
+      "user": User,
+      "asset": Asset,
+      "state": string,
+      "startDate": string,
+      "realizationDate": string,
+      "workers" User[]
+    }
+  ],
+  "itemCount": number,
+  "total": number,
+  "pageCount": number
+}
+```
+
+## Crear órdenes de trabajo
+### POST  
+**http://localhost:3001/api/workorder**
+
+**Request**
+```
+{
+  "orderDate": string,
+  "priority": string,
+  "comment": string,
+  "assetId": number,
+  "authorId":number,
+}
+```
+
+## Actualizar órdenes de trabajo
+### PUT
+**http://localhost:3001/api/workorder/?id**
+
+**Request**
+```
+{
+     "orderDate": string,
+     "startDate": string,
+     "realizationDate": string,
+     "priority": string,
+     "comment": string,
+     "taskDescription": string,
+     "state": string,
+     "assetId": number,
+     "userId": number,
+     "workersId": number[],
+}
+```
+
+## Cancelar órdenes de trabajo
+### PUT  
+**http://localhost:3001/api/workorder/cancel/?id**
+
+**Request**
+```
+{
+     "taskDescription": string,
+     "authorId": number,
+}
+```
+
+## Tomar órdenes de trabajo
+### PUT  
+**http://localhost:3001/api/workorder/take/?id**
+
+**Request**
+```
+{
+     "startDate": string,
+     "authorId": number,
+}
+```
+
+## Asignar órdenes de trabajo
+### PUT  
+**http://localhost:3001/api/workorder/assign/?id**
+
+**Request**
+```
+{
+     "startDate": string,
+     "workersId": number[],
+}
+```
+
+## Completar órdenes de trabajo
+### POST  
+**http://localhost:3001/api/workorder/complete/?id**
+
+**Request**
+```
+{
+     "realizationDate": string,
+     "taskDescription": string,
+     "productId": number[],
+     "quantities": number[],
 }
 ```
