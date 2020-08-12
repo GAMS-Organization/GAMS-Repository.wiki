@@ -12,7 +12,8 @@ Revisar .env (en /var/www/GAMS-Repository/packages/api)
 
 (PEGA ACA .ENV DE PRODUCCION)
 
-```TYPEORM_CONNECTION=mysql
+```
+TYPEORM_CONNECTION=mysql
 TYPEORM_HOST=127.0.0.1
 TYPEORM_USERNAME=root
 TYPEORM_PASSWORD=gams2020
@@ -27,8 +28,13 @@ TYPEORM_MIGRATIONS_TABLE_NAME=migrations
 
 PAGINATED_RESULTS=10
 ```
+Si se necesita modificar la base de datos, hay que borrarla desde mysql
+(DROP DATABASE gams;) y crearla de nuevo (CREATE DATABASE gams;)
+
 Hacer pm2 status, si api no existe hacer 
 NODE_ENV=production pm2 start dist/server.js --name api
 
 si api existe, hacer
 NODE_ENV=production pm2 restart api
+
+si se quiere ver el proceso, hacer pm2 logs
