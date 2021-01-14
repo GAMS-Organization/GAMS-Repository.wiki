@@ -1,3 +1,6 @@
+Para entrar al server ejecutar en consola:
+ssh grupoutn@gams.frsfco.edu.ar -p 9024
+
 pullear rama
 
 Buildear front (cambiar api de localhost por dominio de utn): 
