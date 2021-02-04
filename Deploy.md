@@ -1,5 +1,5 @@
 Para entrar al server ejecutar en consola:
-ssh grupoutn@gams.frsfco.edu.ar -p 9024
+ssh grupoutn@gams.frsfco.utn.edu.ar -p 9024
 
 pullear rama
 
