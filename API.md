@@ -371,7 +371,6 @@ Tener en cuenta que el atributo _authorId_ se toma automáticamente desde el tok
      "taskDescription": string,
      "state": string,
      "assetId": number,
-     "userId": number,
      "workersId": number[],
 }
 ```
