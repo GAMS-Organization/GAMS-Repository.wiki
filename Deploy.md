@@ -1,7 +1,7 @@
 Para entrar al server ejecutar en consola:
 ssh grupoutn@gams.frsfco.utn.edu.ar -p 9024
 
-meterse en /var/www$ cd GAMS-Repository/ y pullear rama
+meterse en /var/www/GAMS-Repository/ y pullear rama
 
 Buildear front (cambiar api de localhost por dominio de utn): 
 yarn run build 
