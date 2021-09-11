@@ -1,14 +1,14 @@
 Para entrar al server ejecutar en consola:
 ssh grupoutn@gams.frsfco.utn.edu.ar -p 9024
 
-pullear rama
+meterse en /var/www$ cd GAMS-Repository/ y pullear rama
 
 Buildear front (cambiar api de localhost por dominio de utn): 
 yarn run build 
 en /var/www/GAMS-Repository/packages/website
 
 buildear back: 
-yarn run build 
+yarn run build (esto era antes).... ahora (11-09-21) eliminar dist( rm -r dist) y correr yarn run tsc
 (ignorar webpack-cli) en /var/www/GAMS-Repository/packages/api
 
 Revisar .env (en /var/www/GAMS-Repository/packages/api)
