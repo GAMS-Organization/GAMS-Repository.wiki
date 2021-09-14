@@ -3,7 +3,7 @@ ssh grupoutn@gams.frsfco.utn.edu.ar -p 9024
 
 meterse en /var/www/GAMS-Repository/ y pullear rama
 
-Buildear front (cambiar api de localhost por dominio de utn): 
+Buildear front (cambiar api de localhost por dominio de utn (usar comando nano)): 
 yarn run build 
 en /var/www/GAMS-Repository/packages/website
 
