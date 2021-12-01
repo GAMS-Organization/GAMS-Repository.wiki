@@ -11,11 +11,19 @@ buildear back:
 yarn run build (esto era antes).... ahora (11-09-21) eliminar dist( rm -r dist) y correr yarn run tsc
 (ignorar webpack-cli) en /var/www/GAMS-Repository/packages/api
 
-Revisar .env (en /var/www/GAMS-Repository/packages/api)
-
-(PEGA ACA .ENV DE PRODUCCION)
-
+Revisar .env (en /var/www/GAMS-Repository)
 ```
+SKIP_PREFLIGHT_CHECK=true
+
+APP_NAME=GAMS
+MODE=development
+NODE_ENV=development
+API_PORT=3001
+WEBSITE_PORT=3000
+RATE_LIMIT=5
+
+KEY_ENVIRONMENT=production
+
 TYPEORM_CONNECTION=mysql
 TYPEORM_HOST=127.0.0.1
 TYPEORM_USERNAME=root
@@ -28,7 +36,11 @@ TYPEORM_LOGGING=true
 TYPEORM_ENTITIES=./dist/Domain/Entities/*.js
 TYPEORM_MIGRATIONS=./dist/Persistence/TypeORM/Migrations/*.js
 TYPEORM_MIGRATIONS_TABLE_NAME=migrations
+```
 
+Revisar .env (en /var/www/GAMS-Repository/packages/api)
+
+```
 APP_ENVIRONMENT=production
 
 SENDGRID_API_KEY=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
